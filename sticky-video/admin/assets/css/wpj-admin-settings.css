@@ -1,0 +1,100 @@
+/* Responsive layout for settings and preview */
+.wpj-settings-container {
+    display: flex;
+    width: 100%;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.wpj-settings-left {
+    flex: 1;
+    min-width: 500px;
+}
+.wpj-settings-right {
+    flex: 0 0 500px; /* Increased for desktop preview */
+    transition: flex-basis 0.3s ease;
+}
+.wpj-settings-right.preview-tablet {
+    flex: 0 0 400px;
+}
+.wpj-settings-right.preview-mobile {
+    flex: 0 0 350px;
+}
+@media (max-width: 1200px) {
+    .wpj-settings-left {
+        min-width: 100%;
+        flex: 1 1 100%;
+    }
+    .wpj-settings-right {
+        flex: 1 1 100%;
+    }
+}
+
+/* Device-specific preview container widths */
+.preview-container-desktop {
+    min-width: 500px;
+    width: 500px;
+}
+.preview-container-tablet {
+    min-width: 400px;
+    width: 400px;
+}
+.preview-container-mobile {
+    min-width: 350px;
+    width: 350px;
+}
+@media (max-width: 1200px) {
+    .preview-container-desktop,
+    .preview-container-tablet,
+    .preview-container-mobile {
+        width: 100%;
+        min-width: 100%;
+    }
+}
+
+.device-tabs {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 10px;
+}
+
+.device-tab {
+    margin-right: 10px;
+}
+
+.device-tab.active {
+    background: #0073aa;
+    color: white;
+    border-color: #0073aa;
+}
+
+.device-tab .dashicons {
+	line-height: 28px;
+}
+
+.device-settings {
+    margin-top: 20px;
+}
+
+.reset-device-settings {
+    background: #dc3232;
+    color: white;
+    border-color: #dc3232;
+}
+
+.reset-device-settings:hover {
+    background: #a00;
+    border-color: #a00;
+    color: white;
+}
+
+#preview-video {
+	transition: all 0.3s ease;
+}
+
+input[type="number"] {
+	-moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+	opacity: 1;
+}
